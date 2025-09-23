@@ -1,0 +1,17 @@
+--- COMPROVANTE DE COMPRA ---
+
+Data: 23/09/2025, 13:55:40
+Cliente: Matheus Babler
+Endereço: VP
+Telefone: 1983
+
+--- Itens ---
+- Calabresa (Grande) + Adicionais: Borda recheada - R$40.00 + R$15.00 + R$8.00
+- Bahiana (Média) - R$45.00 + R$10.00
+- Refrigerante Cola - R$8.00
+- Sorvete - R$10.00
+
+TOTAL PAGO: R$136.00
+Forma de pagamento: Cartão de Débito
+
+Obrigado pela preferência!

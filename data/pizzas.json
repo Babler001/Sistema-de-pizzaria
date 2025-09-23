@@ -1,0 +1,8 @@
+[
+  { "nome": "Calabresa", "preco": 40 },
+  { "nome": "Mussarela", "preco": 38 },
+  { "nome": "Quatro queijos", "preco": 45 },
+  { "nome": "Portuguesa", "preco": 45 },
+  { "nome": "Bahiana", "preco": 45 },
+  { "nome": "Frango com Catupiry", "preco": 45 }
+]

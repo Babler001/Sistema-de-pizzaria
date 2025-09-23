@@ -1,0 +1,5 @@
+[
+  { "nome": "Grande", "preco": 15 },
+  { "nome": "Média", "preco": 10 },
+  { "nome": "Pequena", "preco": 5 }
+]

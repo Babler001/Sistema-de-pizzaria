@@ -1,0 +1,89 @@
+[
+  {
+    "data": "2025-09-23T16:41:24.618Z",
+    "clienteId": 1,
+    "clienteNome": "Cliente Padrão",
+    "clienteEndereco": "Rua Exemplo, 123",
+    "clienteTelefone": "11999998888",
+    "pedido": [
+      {
+        "nome": "Calabresa",
+        "preco": 40,
+        "tamanho": {
+          "nome": "Grande",
+          "preco": 15
+        },
+        "adicionais": [
+          {
+            "nome": "Borda recheada",
+            "preco": 8
+          }
+        ]
+      }
+    ],
+    "total": 63,
+    "pagamento": "Pix"
+  },
+  {
+    "data": "2025-09-23T16:55:40.665Z",
+    "clienteId": 1,
+    "clienteNome": "Matheus Babler",
+    "clienteEndereco": "VP",
+    "clienteTelefone": "1983",
+    "pedido": [
+      {
+        "nome": "Calabresa",
+        "preco": 40,
+        "tamanho": {
+          "nome": "Grande",
+          "preco": 15
+        },
+        "adicionais": [
+          {
+            "nome": "Borda recheada",
+            "preco": 8
+          }
+        ]
+      },
+      {
+        "nome": "Bahiana",
+        "preco": 45,
+        "tamanho": {
+          "nome": "Média",
+          "preco": 10
+        },
+        "adicionais": []
+      },
+      {
+        "nome": "Refrigerante Cola",
+        "preco": 8
+      },
+      {
+        "nome": "Sorvete",
+        "preco": 10
+      }
+    ],
+    "total": 136,
+    "pagamento": "Cartão de Débito"
+  },
+  {
+    "data": "2025-09-23T17:02:07.137Z",
+    "clienteId": 1,
+    "clienteNome": "Matheus Babler",
+    "clienteEndereco": "VP",
+    "clienteTelefone": "1983",
+    "pedido": [
+      {
+        "nome": "Calabresa",
+        "preco": 40,
+        "tamanho": {
+          "nome": "Grande",
+          "preco": 15
+        },
+        "adicionais": []
+      }
+    ],
+    "total": 55,
+    "pagamento": "Pix"
+  }
+]

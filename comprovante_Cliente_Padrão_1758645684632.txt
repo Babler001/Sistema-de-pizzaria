@@ -1,0 +1,14 @@
+--- COMPROVANTE DE COMPRA ---
+
+Data: 23/09/2025, 13:41:24
+Cliente: Cliente Padrão
+Endereço: Rua Exemplo, 123
+Telefone: 11999998888
+
+--- Itens ---
+- Calabresa (Grande) + Adicionais: Borda recheada - R$40.00 + R$15.00 + R$8.00
+
+TOTAL PAGO: R$63.00
+Forma de pagamento: Pix
+
+Obrigado pela preferência!

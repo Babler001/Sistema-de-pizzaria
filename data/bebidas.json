@@ -1,0 +1,7 @@
+[
+  { "nome": "Refrigerante Cola", "preco": 8 },
+  { "nome": "Refrigerante Guaraná", "preco": 8 },
+  { "nome": "Suco Natural Laranja", "preco": 10 },
+  { "nome": "Suco Natural Maracujá", "preco": 10 },
+  { "nome": "Água", "preco": 4 }
+]

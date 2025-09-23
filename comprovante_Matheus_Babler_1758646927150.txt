@@ -1,0 +1,14 @@
+--- COMPROVANTE DE COMPRA ---
+
+Data: 23/09/2025, 14:02:07
+Cliente: Matheus Babler
+Endereço: VP
+Telefone: 1983
+
+--- Itens ---
+- Calabresa (Grande) - R$40.00 + R$15.00
+
+TOTAL PAGO: R$55.00
+Forma de pagamento: Pix
+
+Obrigado pela preferência!

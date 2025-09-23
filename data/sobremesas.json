@@ -1,0 +1,6 @@
+[
+  { "nome": "Pudim", "preco": 12 },
+  { "nome": "Mousse de Chocolate", "preco": 14 },
+  { "nome": "Petit Gateau", "preco": 20 },
+  { "nome": "Sorvete", "preco": 10 }
+]
