@@ -65,5 +65,59 @@ Siga os passos abaixo para executar o sistema de pizzaria:
 1. **Clone o repositório**:
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
-cd <NOME_DO_PROJETO>
+git clone <https://github.com/Babler001/Sistema-de-pizzaria.git>
+cd <Sistema-de-pizzaria>
+
+Crie a pasta data/ na raiz do projeto e os arquivos JSON necessários:
+
+data/
+├─ pizzas.json
+├─ tamanhos.json
+├─ adicionais.json
+├─ bebidas.json
+├─ sobremesas.json
+├─ clientes.json
+└─ vendas.json
+Inicialize os arquivos JSON com [] se desejar começar vazio:
+
+2. Executando o Sistema
+
+Rode o programa via Node.js:
+
+node index.js
+
+O menu principal será exibido no terminal.
+
+3. Interagindo com o Sistema
+
+Fazer um Novo Pedido: selecionar cliente, pizzas, adicionais, bebidas, sobremesas e forma de pagamento.
+
+Gerenciar Clientes: listar, cadastrar, editar ou excluir clientes.
+
+Ver Relatórios de Vendas: quantidade de pizzas vendidas no dia e no mês.
+
+Sair do Sistema: encerra a execução.
+
+Siga as instruções exibidas no terminal.
+
+4. Comprovantes e Relatórios
+
+Comprovantes são gerados como arquivos .txt na raiz do projeto, com o formato:
+comprovante_<nome_cliente>_<timestamp>.txt
+
+Relatórios de vendas são exibidos diretamente no terminal.
+
+pizzaria/
+│
+├─ data/
+│   ├─ pizzas.json
+│   ├─ tamanhos.json
+│   ├─ adicionais.json
+│   ├─ bebidas.json
+│   ├─ sobremesas.json
+│   ├─ clientes.json
+│   └─ vendas.json
+│
+├─ index.js
+└─ README.md
+
