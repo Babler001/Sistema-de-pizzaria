@@ -55,8 +55,8 @@ Para executar este projeto, você precisará das seguintes dependências:
 
     ```bash
     # Exemplo se fosse um repositório
-    git clone <url-do-repositorio>
-    cd <nome-do-diretorio>
+    git clone https://github.com/Babler001/Sistema-de-pizzaria.git>
+    cd <Sistema-de-pizzaria>
     ```
 
 2.  **Instale as dependências** do Node.js:
