@@ -1,123 +1,139 @@
-# Sistema de Pizzaria
 
-Este projeto é um *sistema de gerenciamento para pizzarias* desenvolvido em Node.js. Ele permite gerenciar clientes, registrar pedidos, gerar comprovantes e exibir relatórios de vendas de forma simples via terminal.
 
----
+# Sistema de Gerenciamento de Pizzaria (CLI)
+
+Este é um sistema de gerenciamento de pizzaria simples, baseado em interface de linha de comando (CLI), desenvolvido em Node.js e TypeScript. Ele permite o cadastro de clientes, realização de pedidos completos, e a geração de relatórios básicos de vendas.
 
 ## Funcionalidades
 
-### 1. Gerenciamento de Clientes
-- Listar clientes cadastrados.
-- Cadastrar novos clientes.
-- Editar dados de clientes existentes.
-- Excluir clientes.
+O sistema é dividido em três módulos principais acessíveis através de um menu:
 
-### 2. Realização de Pedidos
-- Selecionar pizzas, tamanhos e adicionais.
-- Adicionar bebidas e sobremesas.
-- Escolher forma de pagamento (Dinheiro, Cartão de Crédito, Cartão de Débito ou Pix).
-- Visualizar resumo do pedido com total.
-- Confirmar pedido e salvar automaticamente.
+### 1\. Realizar Novo Pedido
 
-### 3. Geração de Comprovantes
-- Criação de comprovantes de pedidos em arquivo .txt.
-- Inclui data, cliente, itens, total e forma de pagamento.
+  - Permite selecionar um cliente já cadastrado.
+  - Montagem de um pedido customizado, permitindo adicionar:
+      - Pizzas (com seleção de sabor).
+      - Tamanho da pizza (com custo adicional).
+      - Adicionais (como borda, queijo extra, etc.).
+      - Bebidas.
+      - Sobremesas.
+  - Cálculo automático do valor total do pedido.
+  - Seleção da forma de pagamento (Dinheiro, Cartão de Crédito, Débito, Pix).
+  - Confirmação e salvamento do pedido no histórico de vendas (`vendas.json`).
+  - Geração de um comprovante em arquivo de texto (`.txt`) após a confirmação da venda.
 
-### 4. Relatórios de Vendas
-- Quantidade de pizzas vendidas no dia.
-- Quantidade de pizzas vendidas no mês.
+### 2\. Gerenciar Clientes (CRUD)
 
----
+  - **Listar Clientes**: Exibe todos os clientes cadastrados com ID, nome, endereço e telefone.
+  - **Cadastrar Novo Cliente**: Solicita nome, endereço e telefone e salva um novo cliente com um ID único.
+  - **Editar Cliente**: Permite selecionar um cliente pelo ID e atualizar seu nome, endereço e/telefone.
+  - **Excluir Cliente**: Permite selecionar um cliente pelo ID e removê-lo do cadastro.
 
-## Estrutura de Dados
+### 3\. Ver Relatórios de Vendas
 
-Os dados são armazenados em arquivos JSON dentro da pasta data/:
+  - Exibe um relatório simples contendo:
+      - Total de pizzas vendidas no dia.
+      - Total de pizzas vendidas no mês.
 
-- pizzas.json — lista de pizzas disponíveis
-- tamanhos.json — lista de tamanhos de pizza
-- adicionais.json — lista de adicionais
-- bebidas.json — lista de bebidas
-- sobremesas.json — lista de sobremesas
-- clientes.json — lista de clientes cadastrados
-- vendas.json — histórico de vendas realizadas
+### Outras Funcionalidades
 
-> O sistema carrega os dados destes arquivos ao iniciar e salva alterações automaticamente.
-
----
+  - **Persistência de Dados**: Todas as informações (cardápio, clientes, vendas) são carregadas e salvas em arquivos JSON localizados na pasta `data/`.
+  - **Interface Interativa**: Utiliza `readline-sync` para criar menus e solicitar entradas do usuário de forma síncrona no console.
 
 ## Dependências
 
-O projeto utiliza os seguintes pacotes npm:
+Para executar este projeto, você precisará das seguintes dependências:
 
-- [readline-sync](https://www.npmjs.com/package/readline-sync) — para interações via terminal.
-- [fs](https://nodejs.org/api/fs.html) — módulo nativo para manipulação de arquivos.
-- [path](https://nodejs.org/api/path.html) — módulo nativo para gerenciar caminhos de arquivos.
+  - **Node.js**: (Recomendado v16 ou superior)
+  - **TypeScript**: Para transpilar o código `.ts` para `.js`.
+  - **ts-node** (Recomendado): Para executar o código TypeScript diretamente.
+  - **`readline-sync`**: Para a interface de linha de comando interativa.
 
-Instale as dependências executando:
+## Instalação
 
-```bash
-npm install readline-sync
+1.  **Clone o repositório** (ou salve o arquivo em um diretório):
+
+    ```bash
+    # Exemplo se fosse um repositório
+    git clone <url-do-repositorio>
+    cd <nome-do-diretorio>
+    ```
+
+2.  **Instale as dependências** do Node.js:
+
+    ```bash
+    npm install typescript ts-node readline-sync @types/node @types/readline-sync --save-dev
+    ```
+
+3.  **Crie o arquivo `tsconfig.json`** (se ainda não existir) para configurar o TypeScript. Um exemplo mínimo seria:
+
+    ```json
+    {
+      "compilerOptions": {
+        "target": "es6",
+        "module": "commonjs",
+        "outDir": "./dist",
+        "strict": true,
+        "esModuleInterop": true
+      }
+    }
+    ```
+
+## Estrutura de Arquivos
+
+O programa espera uma estrutura de pastas específica para carregar os dados. Você **deve** criar uma pasta `data` no mesmo nível do seu arquivo TypeScript (ex: `index.ts`) e popular os arquivos JSON.
+
+```
+seu-projeto/
+├── data/
+│   ├── pizzas.json
+│   ├── tamanhos.json
+│   ├── adicionais.json
+│   ├── bebidas.json
+│   ├── sobremesas.json
+│   ├── clientes.json
+│   └── vendas.json
+├── index.ts        (ou o nome do seu arquivo .ts)
+├── package.json
+└── tsconfig.json
+```
+
+### Arquivos de Dados (`.json`)
+
+Você precisa criar e popular os arquivos na pasta `data/` para que o programa funcione. A estrutura dos objetos dentro dos arrays JSON deve seguir as interfaces definidas no código TypeScript (`Item`, `Cliente`, `Venda`).
+
+  - **`pizzas.json`, `tamanhos.json`, `adicionais.json`, `bebidas.json`, `sobremesas.json`**: Estes arquivos contêm os itens do cardápio. Cada item deve ser um objeto com as chaves `nome` (string) e `preco` (number), conforme a interface `Item`.
+
+  - **`clientes.json`**: Armazena a lista de clientes. Pode ser iniciado com um array vazio (`[]`). A estrutura de cada cliente deve seguir a interface `Cliente`.
+
+  - **`vendas.json`**: Armazena o histórico de vendas. Pode ser iniciado com um array vazio (`[]`). A estrutura de cada venda deve seguir a interface `Venda`.
 
 ## Como Executar
 
-Siga os passos abaixo para executar o sistema de pizzaria:
+(Assumindo que seu arquivo principal se chame `index.ts`)
 
-1. **Clone o repositório**:
+### Opção 1: Usando `ts-node` (Recomendado para desenvolvimento)
+
+Execute o comando abaixo no seu terminal. O `ts-node` compila e executa o arquivo em memória.
 
 ```bash
-git clone <https://github.com/Babler001/Sistema-de-pizzaria.git>
-cd <Sistema-de-pizzaria>
+npx ts-node index.ts
+```
 
-Crie a pasta data/ na raiz do projeto e os arquivos JSON necessários:
+### Opção 2: Compilando para JavaScript
 
-data/
-├─ pizzas.json
-├─ tamanhos.json
-├─ adicionais.json
-├─ bebidas.json
-├─ sobremesas.json
-├─ clientes.json
-└─ vendas.json
-Inicialize os arquivos JSON com [] se desejar começar vazio:
+1.  **Compile** o arquivo TypeScript para JavaScript:
 
-2. Executando o Sistema
+    ```bash
+    npx tsc index.ts
+    ```
 
-Rode o programa via Node.js:
+    Isso criará um arquivo `index.js` (e um `index.js.map`, dependendo da sua configuração).
 
-node index.js
+2.  **Execute** o arquivo JavaScript gerado com o Node.js:
 
-O menu principal será exibido no terminal.
+    ```bash
+    node index.js
+    ```
 
-3. Interagindo com o Sistema
-
-Fazer um Novo Pedido: selecionar cliente, pizzas, adicionais, bebidas, sobremesas e forma de pagamento.
-
-Gerenciar Clientes: listar, cadastrar, editar ou excluir clientes.
-
-Ver Relatórios de Vendas: quantidade de pizzas vendidas no dia e no mês.
-
-Sair do Sistema: encerra a execução.
-
-Siga as instruções exibidas no terminal.
-
-4. Comprovantes e Relatórios
-
-Comprovantes são gerados como arquivos .txt na raiz do projeto, com o formato:
-comprovante_<nome_cliente>_<timestamp>.txt
-
-Relatórios de vendas são exibidos diretamente no terminal.
-
-pizzaria/
-│
-├─ data/
-│   ├─ pizzas.json
-│   ├─ tamanhos.json
-│   ├─ adicionais.json
-│   ├─ bebidas.json
-│   ├─ sobremesas.json
-│   ├─ clientes.json
-│   └─ vendas.json
-│
-├─ index.js
-└─ README.md
-
+Após a execução, o menu principal aparecerá no console, e você poderá começar a usar o sistema. Os comprovantes (`.txt`) e as atualizações dos arquivos `.json` serão salvos no diretório raiz do projeto (ou na pasta `data/` para os JSONs).
