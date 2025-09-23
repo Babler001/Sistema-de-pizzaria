@@ -4,6 +4,16 @@
 
 Este é um sistema de gerenciamento de pizzaria simples, baseado em interface de linha de comando (CLI), desenvolvido em Node.js e TypeScript. Ele permite o cadastro de clientes, realização de pedidos completos, e a geração de relatórios básicos de vendas.
 
+
+    ``` 
+    Matheus Babler Silva - 2506053
+    Eduardo Padilha Escuer - 2500241 
+    Gabriel Canuto Prestes - 2505604
+    Gustavo Facioni - 2506276
+    Pedro Henrique Mileiro Tonhon - 2507542
+ 
+    ```
+
 ## Funcionalidades
 
 O sistema é dividido em três módulos principais acessíveis através de um menu:
